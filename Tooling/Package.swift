@@ -4,7 +4,7 @@ import PackageDescription
 
 // MARK: - Toolchain report tooling
 //
-// The two tools behind the upstream-readiness procedure
+// The two tools behind the upstream procedure
 // (UPSTREAM-PROCEDURE.md at the repository root):
 //
 //   issue-reduce  — mechanical reducer for a single-file toolchain failure.

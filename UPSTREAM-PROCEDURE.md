@@ -32,13 +32,13 @@ Two tests settle most cases:
 ```sh
 issue-reduce in.swift --signature -- xcrun swiftc -O -wmo -c {} -o /dev/null
 issue-reduce all.swift --frames 5 -o reduced.swift -- xcrun swiftc -module-name M -parse-as-library -O -wmo -c {} -o /dev/null
-gh workflow run toolchain-matrix.yml -R rule-codes/Issues -f issue=<N> -f toolchains=<release>,<6.x.x-snapshot-…>,<main-snapshot-…>
+issue-check <N> --matrix <release>,<6.x.x-snapshot-…>,<main-snapshot-…> --post
 ```
 
 - Reproduce from the original sources, never from a quoted log. Vary one build setting at a time and keep only those the failure needs.
 - Take the signature on the toolchain you name in **Reproduces on**. A wrong-diagnostic bug adds `--require "<text>"`. A miscompile is reduced by hand with an executable that exits non-zero on the wrong result. A Windows signature has no frame names, so it always adds a `--require`.
 - The reducer only deletes and simplifies. Finish by hand: move bodies to top level, replace parameters with literals, rename everything to short neutral names, and re-run the reducer after each change. Record an A/B result for every ingredient that's left.
-- The matrix that counts comes from the workflow, not from a local `--matrix` run. Windows rows come only from CI. If the bug passes on main, bisect between main snapshots to find the fix, and then the most you can file is a cherry-pick request. If an older release passes, bisect the regression the same way.
+- The matrix is the table `issue-check --matrix … --post` posts on the issue. A `windows-` row needs a run on Windows. If the bug passes on main, bisect between main snapshots to find the fix, and then the most you can file is a cherry-pick request. If an older release passes, bisect the regression the same way.
 
 ## 3. Duplicates and draft
 
@@ -50,7 +50,7 @@ Give a fresh agent only the draft. It must reproduce the bug in an empty directo
 
 ## 5. Gate, then Coen
 
-Add `upstream-ready`, and CI re-runs `issue-check --run --enforce` on a clean runner. Ask Coen about one filing at a time, with the draft and where it will go. File it exactly as drafted after his explicit yes, record the yes and the link in **Filing record**, then add `upstream-filed`.
+Run `issue-check <N> --run` and add `upstream-ready` once it passes. Ask Coen about one filing at a time, with the draft and where it will go. File it exactly as drafted after his explicit yes, record the yes and the link in **Filing record**, then add `upstream-filed`.
 
 ## Workarounds in someone else's package
 
