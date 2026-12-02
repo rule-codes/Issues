@@ -1,7 +1,4 @@
 # .github/metadata.yaml
-description: "Minimum reproducers for Swift toolchain & compiler bugs encountered while developing the Swift Institute ecosystem."
+description: "The tracker of rule.codes for lint candidates, decisions and work that crosses packages. Issues only, no code."
 homepage: "https://rule.codes"
-ci: per-issue # .github/workflows/ci.yml runs the issues, and is not the fleet caller
-readme:
-  family: E
 layer: control
